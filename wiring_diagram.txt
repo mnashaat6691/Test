@@ -1,0 +1,62 @@
+ESP32 SIM800 Wiring Diagram
+============================
+
+Hardware Connections:
+--------------------
+
+ESP32 Development Board          SIM800 Module
+=====================          ===============
+
+Power Connections:
+-----------------
+ESP32 3.3V  ──────────────────→ SIM800 VCC
+ESP32 GND   ──────────────────→ SIM800 GND
+
+Serial Communication:
+--------------------
+ESP32 GPIO17 (TX) ────────────→ SIM800 RX
+ESP32 GPIO16 (RX) ←──────────── SIM800 TX
+
+Control Pins:
+-------------
+ESP32 GPIO4  ──────────────────→ SIM800 PWRKEY
+ESP32 GPIO5  ──────────────────→ SIM800 RST
+
+Additional Connections:
+----------------------
+SIM800 ANT ──────────────────→ GSM Antenna
+SIM800 SIM ──────────────────→ SIM Card
+
+Power Supply Notes:
+------------------
+- ESP32 can be powered via USB or 3.3V supply
+- SIM800 requires 4.2V for optimal operation
+- Consider using separate power supply for SIM800
+- SIM800 can draw up to 2A during transmission
+
+Pin Details:
+------------
+ESP32 GPIO17: Hardware Serial TX (UART2)
+ESP32 GPIO16: Hardware Serial RX (UART2)
+ESP32 GPIO4:  Power control for SIM800
+ESP32 GPIO5:  Reset control for SIM800
+
+SIM800 PWRKEY: Power control pin (active high)
+SIM800 RST:    Reset pin (active low)
+SIM800 TX:     Module transmits data
+SIM800 RX:     Module receives data
+
+Important Notes:
+----------------
+1. Ensure proper voltage levels (ESP32 is 3.3V, SIM800 may need 4.2V)
+2. Connect GSM antenna for proper signal reception
+3. Insert valid SIM card with credit/plan
+4. Check signal strength before testing
+5. Use proper power supply to avoid voltage drops
+
+Troubleshooting Connections:
+---------------------------
+- If module not responding: Check power supply and PWRKEY connection
+- If no communication: Verify TX/RX connections (they may be swapped)
+- If poor signal: Check antenna connection and location
+- If random resets: Check power supply stability and RST connection
